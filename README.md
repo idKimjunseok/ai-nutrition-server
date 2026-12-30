@@ -3,6 +3,8 @@
 음식 이미지 또는 텍스트를 입력하면 **Google Gemini**와 **Anthropic Claude**가 동시에 칼로리·영양소를 분석하는 FastAPI 서버입니다.  
 두 AI의 결과를 독립적으로 반환하므로 앱에서 AI별 결과를 비교하고 사용자가 원하는 값을 선택할 수 있습니다.
 
+**포트폴리오:** [https://idkimjunseok.github.io/kcalsearch-portfolio/](https://idkimjunseok.github.io/kcalsearch-portfolio/)
+
 ---
 
 ## 기술 스택
@@ -26,7 +28,7 @@ ai-nutrition-server/
 ├── .env.example                     # 환경변수 예시
 └── app/
     ├── api/
-    │   └── endpoints.py             # 라우터 (4개 엔드포인트)
+    │   └── endpoints.py             # 라우터 (5개 엔드포인트)
     ├── core/
     │   ├── config.py                # 환경변수 로드 (Settings)
     │   ├── security.py              # X-API-Key 인증
