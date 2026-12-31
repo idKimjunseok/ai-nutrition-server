@@ -43,10 +43,9 @@ def load_settings() -> Settings:
     google_api_key = (os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY") or "").strip()
     anthropic_api_key = (os.getenv("ANTHROPIC_API_KEY") or "").strip()
 
-    gemini_model_id = (os.getenv("GEMINI_MODEL_ID") or "gemini-2.5-flash").strip()
-    # Claude 3.5 계열 ID는 API에서 제거되어 404가 납니다. 현재 GA 기본은 Sonnet 4.6 (공식 문서 기준).
-    # 다른 예: claude-haiku-4-5, claude-opus-4-7, claude-sonnet-4-5-20250929
-    claude_model_id = (os.getenv("CLAUDE_MODEL_ID") or "claude-sonnet-4-6").strip()
+    gemini_model_id = (os.getenv("GEMINI_MODEL_ID") or "gemini-3.8-flash").strip()
+    # providers/claude.py가 effort를 보내므로 effort를 지원하는 모델이어야 합니다 (claude-haiku-4-5는 400).
+    claude_model_id = (os.getenv("CLAUDE_MODEL_ID") or "claude-haiku-5-5").strip()
 
     prompt = (
         os.getenv("NUTRITION_PROMPT")

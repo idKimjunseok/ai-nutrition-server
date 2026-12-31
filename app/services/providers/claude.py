@@ -42,7 +42,9 @@ def _build_client(settings: Settings) -> "ChatAnthropic":
     return ChatAnthropic(
         model=settings.claude_model_id,
         api_key=settings.anthropic_api_key,
-        temperature=0.2,
+        # Haiku 5.5는 temperature를 거부(400)하고, 추론 토큰도 max_tokens에 포함됩니다.
+        max_tokens=8000,
+        model_kwargs={"output_config": {"effort": "high"}},
         timeout=15,
         max_retries=0,
     )

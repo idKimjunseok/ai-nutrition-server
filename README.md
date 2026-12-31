@@ -13,7 +13,7 @@
 |---|---|
 | Runtime | Python 3.9+ |
 | Framework | FastAPI + Uvicorn |
-| AI | Google Gemini (`gemini-2.5-flash`), Anthropic Claude (`claude-sonnet-4-6`) |
+| AI | Google Gemini (`gemini-3.8-flash`), Anthropic Claude (`claude-haiku-5-5`) |
 | LangChain | `langchain-google-genai`, `langchain-anthropic` |
 | 직렬화 | Pydantic v2 (camelCase alias → Android Gson 호환) |
 
@@ -84,8 +84,8 @@ GOOGLE_API_KEY=your_google_api_key
 ANTHROPIC_API_KEY=your_anthropic_api_key
 
 # 모델 ID (선택 — 기본값 사용 권장)
-GEMINI_MODEL_ID=gemini-2.5-flash
-CLAUDE_MODEL_ID=claude-sonnet-4-6
+GEMINI_MODEL_ID=gemini-3.8-flash
+CLAUDE_MODEL_ID=claude-haiku-5-5
 
 # 이미지 분석 프롬프트 (선택 — 기본값 사용 권장)
 # NUTRITION_PROMPT=...
@@ -402,8 +402,8 @@ private val BASE_URL = if (Build.FINGERPRINT.contains("generic")) {
 |---|---|---|
 | `GOOGLE_API_KEY` | — | Google AI Studio API 키 **(필수)** |
 | `ANTHROPIC_API_KEY` | — | Anthropic API 키 **(필수)** |
-| `GEMINI_MODEL_ID` | `gemini-2.5-flash` | Gemini 모델 ID |
-| `CLAUDE_MODEL_ID` | `claude-sonnet-4-6` | Claude 모델 ID |
+| `GEMINI_MODEL_ID` | `gemini-3.8-flash` | Gemini 모델 ID |
+| `CLAUDE_MODEL_ID` | `claude-haiku-5-5` | Claude 모델 ID |
 | `NUTRITION_PROMPT` | 내장 프롬프트 (한국어) | 이미지 분석 시 AI에 전달할 프롬프트 |
 | `NUTRITION_PROMPT_EN` | 내장 프롬프트 (영어) | `Accept-Language: en` 요청 시 사용할 프롬프트 |
 | `API_KEY` | — (미설정 시 인증 스킵) | `X-API-Key` 헤더 인증 키. 운영 환경에서는 필수 |

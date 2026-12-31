@@ -14,8 +14,10 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from app.core.config import load_settings
 from app.services.parsing import parse_json_from_llm, _normalize_food_dicts, _strip_json_fence
+from app.services.providers.claude import _build_client as _build_claude_client
 from app.services.providers.claude import _image_block as _anthropic_image_block
 from app.services.providers.common import message_content_to_text as _message_content_to_text
+from app.services.providers.gemini import _build_client as _build_gemini_client
 from app.services.providers.gemini import _image_url_block as _lc_image_url_block
 from app.utils.image_utils import prepare_image_for_llm
 
@@ -26,36 +28,24 @@ SEP = "=" * 70
 async def test_raw_gemini(settings, image_bytes: bytes, mime: str) -> str:
     """Gemini 원본 텍스트 응답만 반환."""
     from langchain_core.messages import HumanMessage
-    from langchain_google_genai import ChatGoogleGenerativeAI
 
     message = HumanMessage(content=[
         {"type": "text", "text": settings.prompt},
         _lc_image_url_block(mime, image_bytes),
     ])
-    llm = ChatGoogleGenerativeAI(
-        model=settings.gemini_model_id,
-        api_key=settings.google_api_key,
-        temperature=0.2,
-    )
-    response = await llm.ainvoke([message])
+    response = await _build_gemini_client(settings).ainvoke([message])
     return _message_content_to_text(response.content)
 
 
 async def test_raw_claude(settings, image_bytes: bytes, mime: str) -> str:
     """Claude 원본 텍스트 응답만 반환."""
     from langchain_core.messages import HumanMessage
-    from langchain_anthropic import ChatAnthropic
 
     message = HumanMessage(content=[
         {"type": "text", "text": settings.prompt},
         _anthropic_image_block(mime, image_bytes),
     ])
-    llm = ChatAnthropic(
-        model=settings.claude_model_id,
-        api_key=settings.anthropic_api_key,
-        temperature=0.2,
-    )
-    response = await llm.ainvoke([message])
+    response = await _build_claude_client(settings).ainvoke([message])
     return _message_content_to_text(response.content)
 
 
